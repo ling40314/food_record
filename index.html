@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>飲食紀錄</title>
+    <link rel="stylesheet" href="main.css?v=mobile-20260612-1" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主要導覽">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 4v7a5 5 0 0 0 10 0V4" />
+              <path d="M7 4h10" />
+              <path d="M12 16v5" />
+              <path d="M8.5 21h7" />
+            </svg>
+          </div>
+          <div>
+            <h1>飲食紀錄</h1>
+            <p>每日營養與身體追蹤</p>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" type="button">
+            <span class="icon" data-icon="layout"></span>
+            今日總覽
+          </button>
+          <button class="nav-item" type="button">
+            <span class="icon" data-icon="utensils"></span>
+            餐點紀錄
+          </button>
+          <button class="nav-item" type="button">
+            <span class="icon" data-icon="drop"></span>
+            喝水量
+          </button>
+          <button class="nav-item" type="button">
+            <span class="icon" data-icon="body"></span>
+            身體紀錄
+          </button>
+          <button class="nav-item" type="button">
+            <span class="icon" data-icon="calendar"></span>
+            週期紀錄
+          </button>
+          <a class="nav-item" href="weekly.html">
+            <span class="icon" data-icon="chart"></span>
+            每週總覽
+          </a>
+          <button class="nav-item" type="button">
+            <span class="icon" data-icon="target"></span>
+            目標設定
+          </button>
+        </nav>
+
+        <div class="sidebar-note" id="targetSummary">
+          <strong>今日目標</strong>
+          <span>蛋白質 5 份 · 蔬菜 4 份 · 水 2000 ml</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="date-control">
+            <button class="icon-button" id="prevDay" type="button" aria-label="前一天">
+              <span class="icon" data-icon="chevron-left"></span>
+            </button>
+            <input id="recordDate" type="date" />
+            <button class="icon-button" id="nextDay" type="button" aria-label="後一天">
+              <span class="icon" data-icon="chevron-right"></span>
+            </button>
+            <button class="today-button" id="todayDay" type="button">
+              <span class="icon" data-icon="calendar"></span>
+              今天
+            </button>
+          </div>
+          <div class="topbar-actions" aria-label="快速操作">
+            <button class="icon-button" type="button" aria-label="提醒">
+              <span class="icon" data-icon="bell"></span>
+            </button>
+            <button class="icon-button" type="button" aria-label="帳號">
+              <span class="icon" data-icon="user"></span>
+            </button>
+          </div>
+        </header>
+
+        <section class="workspace">
+          <section class="panel weekly-panel" aria-labelledby="weeklyTitle">
+            <div class="panel-heading">
+              <div>
+                <p class="section-label">每週總覽</p>
+                <h3 id="weeklyTitle">身體數據與用餐紀錄</h3>
+              </div>
+              <span class="week-range" id="weeklyRange"></span>
+            </div>
+            <div class="weekly-layout">
+              <div class="weekly-main">
+                <div class="weekly-totals" id="weeklyTotals"></div>
+                <div class="weekly-chart" id="weeklyChart"></div>
+              </div>
+              <div class="weekly-photos">
+                <div class="weekly-subhead">
+                  <strong>用餐圖片紀錄</strong>
+                  <span id="weeklyPhotoCount">0 張</span>
+                </div>
+                <div class="photo-grid" id="weeklyPhotos"></div>
+              </div>
+            </div>
+          </section>
+
+          <div class="content-column">
+            <section class="panel meal-panel" aria-labelledby="mealTitle">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-label">新增餐點</p>
+                  <h3 id="mealTitle">份量</h3>
+                </div>
+              </div>
+
+              <div class="meal-form">
+                <input id="mealType" type="hidden" value="早餐" />
+                <div class="meal-type-toggle" role="group" aria-label="餐別">
+                  <button class="active" type="button" data-meal-type="早餐">早餐</button>
+                  <button type="button" data-meal-type="午餐">午餐</button>
+                  <button type="button" data-meal-type="晚餐">晚餐</button>
+                  <button type="button" data-meal-type="宵夜">宵夜</button>
+                </div>
+
+                <div class="photo-picker-row">
+                  <label class="photo-drop" for="mealPhoto">
+                    <input id="mealPhoto" type="file" accept="image/*" />
+                    <span class="photo-preview" id="photoPreview">
+                      <span class="icon" data-icon="camera"></span>
+                    </span>
+                    <span>
+                      <strong>上傳照片</strong>
+                      <small>可多換</small>
+                    </span>
+                  </label>
+
+                  <div class="upload-sample-row" aria-hidden="true">
+                    <span>＋</span>
+                  </div>
+                </div>
+
+                <div class="portion-grid">
+                  <label class="field">
+                    <span>用餐時間</span>
+                    <input id="mealTime" type="time" />
+                  </label>
+                  <label class="field">
+                    <span>🥩 蛋白質</span>
+                    <input id="protein" type="number" min="0" step="0.5" value="0" />
+                  </label>
+                  <label class="field">
+                    <span>🍚 澱粉</span>
+                    <input id="starch" type="number" min="0" step="0.5" value="0" />
+                  </label>
+                  <label class="field">
+                    <span>🥬 蔬菜</span>
+                    <input id="vegetables" type="number" min="0" step="0.5" value="0" />
+                  </label>
+                  <label class="field">
+                    <span>🥐 點心</span>
+                    <input id="snack" type="number" min="0" step="0.5" value="0" />
+                  </label>
+                </div>
+
+                <label class="field wide-field">
+                  <span>備註</span>
+                  <input id="mealNote" type="text" placeholder="例如：便當半份飯、雞胸、燙青菜" />
+                </label>
+
+                <button class="primary-action" id="saveMeal" type="button">
+                  <span class="icon" data-icon="plus"></span>
+                  儲存餐點
+                </button>
+
+                <div class="inline-target-panel" aria-labelledby="targetTitle">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="section-label">目標設定</p>
+                      <h3 id="targetTitle">每日餐食份量</h3>
+                    </div>
+                  </div>
+                  <div class="target-grid">
+                    <label class="field">
+                      <span>蛋白質 份</span>
+                      <input id="targetProtein" type="number" min="0" step="0.5" />
+                    </label>
+                    <label class="field">
+                      <span>澱粉 份</span>
+                      <input id="targetStarch" type="number" min="0" step="0.5" />
+                    </label>
+                    <label class="field">
+                      <span>蔬菜 份</span>
+                      <input id="targetVegetables" type="number" min="0" step="0.5" />
+                    </label>
+                    <label class="field">
+                      <span>點心 份</span>
+                      <input id="targetSnack" type="number" min="0" step="0.5" />
+                    </label>
+                    <label class="field target-water-field">
+                      <span>喝水 ml</span>
+                      <input id="targetWater" type="number" min="0" step="100" />
+                    </label>
+                  </div>
+                  <button class="secondary-action" id="saveTargets" type="button">
+                    <span class="icon" data-icon="save"></span>
+                    儲存目標
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel log-panel" aria-labelledby="logTitle">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-label">餐點紀錄</p>
+                  <h3 id="logTitle">今日清單</h3>
+                </div>
+                <button class="ghost-button" id="clearMeals" type="button">
+                  <span class="icon" data-icon="trash"></span>
+                  清空
+                </button>
+              </div>
+              <div class="meal-list" id="mealList"></div>
+            </section>
+
+          </div>
+
+          <aside class="right-column">
+            <section class="panel totals-panel" aria-labelledby="totalsTitle">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-label">今日總覽</p>
+                  <h3 id="totalsTitle">食用總量</h3>
+                </div>
+              </div>
+              <div class="totals" id="totals"></div>
+            </section>
+
+            <section class="panel water-panel" aria-labelledby="waterTitle">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-label">喝水量</p>
+                  <h3 id="waterTitle"><span id="waterAmount">0</span> ml</h3>
+                </div>
+                <span class="water-ring" id="waterRing">0%</span>
+              </div>
+              <div class="water-actions">
+                <button type="button" data-water="250">+250</button>
+                <button type="button" data-water="500">+500</button>
+                <button type="button" data-water="-250">-250</button>
+              </div>
+              <label class="field">
+                <span>自訂 ml</span>
+                <input id="customWater" type="number" min="0" step="50" placeholder="輸入喝水量" />
+              </label>
+            </section>
+
+            <section class="panel body-panel" aria-labelledby="bodyTitle">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-label">身體紀錄</p>
+                  <h3 id="bodyTitle">每日量測</h3>
+                </div>
+              </div>
+              <div class="body-grid">
+                <label class="field">
+                  <span>體重 kg</span>
+                  <input id="weight" type="number" min="0" step="0.1" />
+                </label>
+                <label class="field">
+                  <span>體脂 %</span>
+                  <input id="bodyFat" type="number" min="0" step="0.1" />
+                </label>
+                <label class="field">
+                  <span>腰圍 cm</span>
+                  <input id="waist" type="number" min="0" step="0.1" />
+                </label>
+                <label class="field">
+                  <span>其他</span>
+                  <input id="otherMetric" type="text" placeholder="例如：臀圍 92 cm" />
+                </label>
+              </div>
+              <button class="secondary-action" id="saveBody" type="button">
+                <span class="icon" data-icon="save"></span>
+                儲存身體紀錄
+              </button>
+            </section>
+
+            <section class="panel cycle-panel" aria-labelledby="cycleTitle">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-label">月經週期</p>
+                  <h3 id="cycleTitle">週期追蹤</h3>
+                </div>
+              </div>
+              <div class="body-grid">
+                <label class="field">
+                  <span>月經日期</span>
+                  <input id="periodDate" type="date" />
+                </label>
+                <label class="field">
+                  <span>週期天數</span>
+                  <input id="cycleLength" type="number" min="15" max="60" step="1" value="28" />
+                </label>
+              </div>
+              <div class="prediction">
+                <span>下次預計月經可能時間</span>
+                <strong id="nextPeriod">尚未設定</strong>
+              </div>
+              <button class="secondary-action cycle-save" id="saveCycle" type="button">
+                <span class="icon" data-icon="save"></span>
+                儲存週期
+              </button>
+            </section>
+
+            <section class="panel bowel-panel" aria-labelledby="bowelTitle">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-label">排便紀錄</p>
+                  <h3 id="bowelTitle">今日狀態</h3>
+                </div>
+              </div>
+              <label class="toggle-row">
+                <input id="bowelMovement" type="checkbox" />
+                <span class="toggle-ui"></span>
+                <strong>當日有排便</strong>
+              </label>
+              <label class="field">
+                <span>備註</span>
+                <input id="bowelNote" type="text" placeholder="例如：正常、偏硬、腹脹" />
+              </label>
+              <button class="secondary-action" id="saveBowel" type="button">
+                <span class="icon" data-icon="save"></span>
+                儲存排便紀錄
+              </button>
+            </section>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js?v=mobile-20260612-1"></script>
+  </body>
+</html>

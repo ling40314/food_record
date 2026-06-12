@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>每週總覽</title>
+    <link rel="stylesheet" href="main.css?v=mobile-20260612-1" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主要導覽">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 4v7a5 5 0 0 0 10 0V4" />
+              <path d="M7 4h10" />
+              <path d="M12 16v5" />
+              <path d="M8.5 21h7" />
+            </svg>
+          </div>
+          <div>
+            <h1>飲食紀錄</h1>
+            <p>每週健康回顧</p>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <a class="nav-item" href="index.html">
+            <span class="icon" data-icon="layout"></span>
+            今日紀錄
+          </a>
+          <a class="nav-item active" href="weekly.html">
+            <span class="icon" data-icon="chart"></span>
+            每週總覽
+          </a>
+        </nav>
+
+        <div class="sidebar-note" id="weekSidebarSummary">
+          <strong>本週總覽</strong>
+          <span>讀取中...</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="date-control">
+            <button class="icon-button" id="prevWeek" type="button" aria-label="前一週">
+              <span class="icon" data-icon="chevron-left"></span>
+            </button>
+            <input id="weekAnchorDate" type="date" />
+            <button class="icon-button" id="nextWeek" type="button" aria-label="後一週">
+              <span class="icon" data-icon="chevron-right"></span>
+            </button>
+            <button class="today-button" id="thisWeek" type="button">
+              <span class="icon" data-icon="calendar"></span>
+              本週
+            </button>
+          </div>
+          <div class="topbar-actions">
+            <a class="ghost-button weekly-back" href="index.html">回今日紀錄</a>
+          </div>
+        </header>
+
+        <section class="weekly-page">
+          <section class="panel weekly-page-hero" aria-labelledby="weeklyPageTitle">
+            <div class="panel-heading">
+              <div>
+                <p class="section-label">每週總覽</p>
+                <h2 id="weeklyPageTitle">當週飲食與身體數據</h2>
+              </div>
+              <span class="week-range" id="weekPageRange"></span>
+            </div>
+            <div class="weekly-page-grid">
+              <div class="weekly-totals" id="weekTotalCards"></div>
+              <div class="weekly-chart" id="weekBodyChart"></div>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="dailyWeekTitle">
+            <div class="panel-heading">
+              <div>
+                <p class="section-label">每日每餐圖片</p>
+                <h3 id="dailyWeekTitle">當週餐點紀錄</h3>
+              </div>
+            </div>
+            <div class="week-day-list" id="weekDayList"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="weekly.js?v=mobile-20260612-1"></script>
+  </body>
+</html>
